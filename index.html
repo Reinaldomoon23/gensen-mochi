@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENSEN 厳選 — Mochi artesanal · Barcelona</title>
+  <meta name="description" content="Mochi artesanal elaborado a mano en Badalona desde 2019. Lotes semanales con entrega en frío en Barcelona o recogida en obrador." />
+  <meta name="theme-color" content="#F8F7F4" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GENSEN 厳選 — Mochi artesanal · Barcelona" />
+  <meta property="og:description" content="Seis sabores elaborados cada semana en obrador de Badalona (desde 2019). Cajas de 6 y 12 piezas." />
+  <meta property="og:image" content="https://reinaldomoon23.github.io/gensen-mochi/images/hero-matcha.jpg" />
+
+  <!-- Minimalist Hanko Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F8F7F4'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23A3392A' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='serif' font-size='22' fill='%23A3392A'%3E%E5%8E%B3%3C/text%3E%3C/svg%3E" />
+
+  <!-- Japanese Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="GENSEN inicio">
+        <span class="brand-name">GENSEN</span>
+        <span class="hanko" aria-hidden="true">厳選</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#cajas">Cajas</a>
+        <a href="#sabores">Sabores</a>
+        <a href="#obrador">Obrador</a>
+      </nav>
+
+      <button type="button" class="bag-trigger" onclick="openBag(true)">
+        Pedido (<span id="bag-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container">
+        <figure class="hero-frame">
+          <img
+            src="./images/hero-matcha.jpg"
+            alt="Mochi artesanal de té verde matcha y caja envuelta en papel washi GENSEN"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <div class="hero-bar">
+          <p class="hero-statement">Mochi artesanal elaborado en Badalona desde 2019.</p>
+          <div class="hero-meta">
+            <span>Lote semanal · Barcelona</span>
+            <a href="#cajas" class="text-link">Reservar caja</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAJAS -->
+    <section id="cajas" class="section border-top">
+      <div class="container pdp-grid">
+        <div class="pdp-media">
+          <figure class="pdp-figure">
+            <img
+              id="pdp-img"
+              src="./images/caja-abierta.jpg"
+              alt="Caja abierta de 6 mochis GENSEN con envoltorio de papel washi"
+              width="1344"
+              height="756"
+            />
+          </figure>
+          <div class="photo-tabs" role="tablist" aria-label="Vistas de la caja">
+            <button type="button" id="tab-box" class="photo-tab is-active" onclick="switchPhoto('box')">Interior · 6 sabores</button>
+            <button type="button" id="tab-wrap" class="photo-tab" onclick="switchPhoto('wrap')">Envoltorio washi</button>
+          </div>
+        </div>
+
+        <div class="pdp-details">
+          <div class="pdp-header">
+            <div class="eyebrow">Lote semanal</div>
+            <div class="pdp-title-row">
+              <h1>Caja de mochis</h1>
+              <span id="pdp-price" class="pdp-price">22 €</span>
+            </div>
+            <p class="pdp-desc">
+              Caja rígida envuelta en papel washi con sello. Elaborados bajo pedido cada jueves; entrega en frío viernes y sábado en Barcelona o recogida en Badalona.
+            </p>
+          </div>
+
+          <div class="control-block">
+            <div class="eyebrow">Formato</div>
+            <div class="size-grid">
+              <button type="button" id="size-6" class="size-btn is-selected" onclick="setSize(6)">
+                <span>6 piezas</span>
+                <span>22 €</span>
+              </button>
+              <button type="button" id="size-12" class="size-btn" onclick="setSize(12)">
+                <span>12 piezas</span>
+                <span>40 €</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <div class="eyebrow">Selección</div>
+            <div class="mode-tabs">
+              <button type="button" id="mode-assorted" class="mode-tab is-active" onclick="setMode('assorted')">Surtido completo (6 sabores)</button>
+              <button type="button" id="mode-custom" class="mode-tab" onclick="setMode('custom')">Elegir unidades</button>
+            </div>
+
+            <p id="panel-assorted" class="assorted-summary">
+              1 Matcha, 1 Sakura, 1 Triple Chocolate, 1 Frambuesa, 1 Yuzu y 1 Anko.
+            </p>
+
+            <div id="panel-custom" class="custom-panel is-hidden">
+              <div class="custom-status">
+                <span>Selecciona las piezas</span>
+                <span id="custom-count">0 / 6</span>
+              </div>
+              <div id="custom-rows" class="custom-rows"></div>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <label for="gift-note" class="eyebrow">Tarjeta (opcional)</label>
+            <input
+              id="gift-note"
+              type="text"
+              maxlength="80"
+              class="line-input"
+              placeholder="Mensaje breve para incluir en la caja"
+            />
+          </div>
+
+          <div class="pdp-cta-block">
+            <button type="button" id="btn-add" class="primary-btn" onclick="addToBag()">
+              Añadir al pedido · 22 €
+            </button>
+            <ul class="factual-notes">
+              <li>Pedidos: lunes a miércoles · Entrega: viernes y sábado.</li>
+              <li>Conservación: nevera 0–4 °C. Sacar 10–15 min antes de consumir.</li>
+              <li>Envío refrigerado en Barcelona (4,90 €) o recogida en Badalona (0 €).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SABORES -->
+    <section id="sabores" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sabores</h2>
+          <span class="eyebrow">Colección actual · 6 referencias</span>
+        </div>
+
+        <div id="flavor-grid" class="flavor-grid"></div>
+      </div>
+    </section>
+
+    <!-- OBRADOR -->
+    <section id="obrador" class="section border-top alt-bg">
+      <div class="container obrador-grid">
+        <div class="obrador-text">
+          <h2>Obrador</h2>
+          <p>
+            Los mochis de GENSEN se elaboran a mano en nuestro obrador de Badalona, en funcionamiento desde 2019. Trabajamos por lotes semanales cerrados para servir producto recién hecho y evitar mermas.
+          </p>
+        </div>
+
+        <dl class="schedule-list">
+          <div class="schedule-row">
+            <dt>Lunes – Miércoles</dt>
+            <dd>Reserva abierta para el lote de la semana</dd>
+          </div>
+          <div class="schedule-row">
+            <dt>Jueves</dt>
+            <dd>Elaboración en obrador (Badalona)</dd>
+          </div>
+          <div class="schedule-row">
+            <dt>Viernes – Sábado</dt>
+            <dd>Entrega refrigerada en Barcelona o recogida</dd>
+          </div>
+          <div class="schedule-row">
+            <dt>Conservación</dt>
+            <dd>0–4 °C · Atemperar 10–15 minutos antes de servir</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">GENSEN</span>
+        <span class="hanko" aria-hidden="true">厳選</span>
+        <span class="footer-loc">· Badalona, Barcelona · Desde 2019</span>
+      </div>
+      <div class="footer-legal">Alérgenos, ingredientes y lote declarados en la base de cada caja.</div>
+    </div>
+  </footer>
+
+  <!-- ORDER DRAWER -->
+  <div id="bag-overlay" class="overlay is-hidden" onclick="openBag(false)"></div>
+  <aside id="bag-drawer" class="drawer" aria-label="Pedido">
+    <div class="drawer-head">
+      <span class="eyebrow drawer-title">Pedido</span>
+      <button type="button" class="close-btn" onclick="openBag(false)">Cerrar</button>
+    </div>
+
+    <div id="bag-items" class="drawer-body"></div>
+
+    <div class="drawer-foot">
+      <div class="delivery-block">
+        <div class="eyebrow">Entrega (Viernes / Sábado)</div>
+        <label class="radio-row">
+          <span>
+            <input type="radio" name="delivery" value="4.90" checked onchange="renderBag()" />
+            Envío en frío · Barcelona y área metro
+          </span>
+          <span>4,90 €</span>
+        </label>
+        <label class="radio-row">
+          <span>
+            <input type="radio" name="delivery" value="0" onchange="renderBag()" />
+            Recogida en obrador (Badalona)
+          </span>
+          <span>0,00 €</span>
+        </label>
+      </div>
+
+      <div class="totals-block">
+        <div class="total-line"><span>Subtotal</span><span id="bag-sub">0,00 €</span></div>
+        <div class="total-line"><span>Entrega</span><span id="bag-ship">0,00 €</span></div>
+        <div class="total-line total-final"><span>Total</span><span id="bag-total">0,00 €</span></div>
+      </div>
+
+      <button type="button" class="primary-btn" onclick="confirmOrder()">Confirmar reserva</button>
+      <div id="bag-confirm" class="confirm-note is-hidden"></div>
+    </div>
+  </aside>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div id="lightbox" class="lightbox is-hidden" onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="Detalle de sabor">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <div>
+          <span id="lb-name" class="lb-name"></span>
+          <span id="lb-jp" class="lb-jp"></span>
+        </div>
+        <button type="button" class="close-btn" onclick="closeLightbox()">Cerrar</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-desc" class="lb-desc"></p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
