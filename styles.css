@@ -141,12 +141,169 @@ a {
   }
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mobile-nav-link {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .mobile-nav-link {
+    display: none;
+  }
+}
+
 .bag-trigger {
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
   transition: opacity 0.2s ease;
+}
+
+/* CAMPAIGN LOOKBOOK PAGE */
+.campaign-head {
+  padding: 48px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .campaign-head {
+    padding: 68px 0 44px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.campaign-sub {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-tab {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  padding-bottom: 5px;
+  border-bottom: 1px solid transparent;
+}
+
+.filter-tab:hover,
+.filter-tab.is-active {
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  border-bottom-color: var(--ink);
+}
+
+.campaign-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px 32px;
+  padding-bottom: 84px;
+}
+
+@media (min-width: 640px) {
+  .campaign-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .campaign-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .campaign-card.is-wide {
+    grid-column: span 2;
+  }
+}
+
+.campaign-img-btn {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+.campaign-img-btn img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.campaign-card.is-wide .campaign-img-btn img {
+  aspect-ratio: 16 / 9;
+}
+
+.campaign-img-btn:hover img {
+  transform: scale(1.02);
+}
+
+.campaign-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.campaign-title {
+  font-family: var(--serif);
+  font-size: 16px;
+}
+
+.campaign-cat {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+  flex-shrink: 0;
+}
+
+.campaign-caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lightbox-inner img {
+  max-height: 76vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  object-fit: contain;
 }
 
 .bag-trigger:hover {

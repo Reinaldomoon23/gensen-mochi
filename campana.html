@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaña y Lookbook — GENSEN 厳選</title>
+  <meta name="description" content="Dirección de arte, publicidad exterior, canales B2B y consumo real de GENSEN en Barcelona." />
+  <meta name="theme-color" content="#F8F7F4" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GENSEN 厳選 — Campaña visual Barcelona" />
+  <meta property="og:description" content="16 imágenes de campaña: publicidad exterior, hoteles, cafeterías de especialidad, regalo corporativo y consumo real." />
+  <meta property="og:image" content="https://reinaldomoon23.github.io/gensen-mochi/images/campana/01-mupi-barcelona.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F8F7F4'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23A3392A' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='serif' font-size='22' fill='%23A3392A'%3E%E5%8E%B3%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="GENSEN inicio">
+        <span class="brand-name">GENSEN</span>
+        <span class="hanko" aria-hidden="true">厳選</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html#cajas">Cajas</a>
+        <a href="./index.html#sabores">Sabores</a>
+        <a href="./index.html#obrador">Obrador</a>
+        <a href="./campana.html" style="color: var(--ink);">Campaña</a>
+      </nav>
+
+      <a href="./index.html" class="bag-trigger">← Tienda</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container">
+      <div class="campaign-head">
+        <div>
+          <div class="eyebrow">Archivo visual · 16 piezas</div>
+          <h1 style="margin-top: 6px;">Campaña y uso real</h1>
+          <p class="campaign-sub">
+            Publicidad exterior, prensa, canales B2B (hoteles, cafeterías de especialidad, regalo corporativo) y escenas de consumo en Barcelona. Pulsa cualquier imagen para verla ampliada.
+          </p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoría">
+          <button type="button" class="filter-tab is-active" onclick="setFilter('all', this)">Todas (16)</button>
+          <button type="button" class="filter-tab" onclick="setFilter('personas', this)">Personas (6)</button>
+          <button type="button" class="filter-tab" onclick="setFilter('b2b', this)">Canales B2B (4)</button>
+          <button type="button" class="filter-tab" onclick="setFilter('publicidad', this)">Publicidad y producto (6)</button>
+        </div>
+      </div>
+
+      <div id="campaign-grid" class="campaign-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">GENSEN</span>
+        <span class="hanko" aria-hidden="true">厳選</span>
+        <span class="footer-loc">· Badalona, Barcelona · Desde 2019</span>
+      </div>
+      <a href="./index.html" class="text-link">Volver a la tienda</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox is-hidden" onclick="closeLb(event)" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <div>
+          <span id="lb-title" class="lb-name"></span>
+          <span id="lb-cat" class="lb-jp"></span>
+        </div>
+        <button type="button" class="close-btn" onclick="closeLb()">Cerrar</button>
+      </div>
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-caption" class="lb-desc"></p>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, cat: 'publicidad', catLabel: 'Exterior', title: 'Mupi en el Eixample', caption: 'Publicidad exterior en Barcelona con el mochi de matcha.', img: './images/campana/01-mupi-barcelona.jpg' },
+      { id: 11, cat: 'personas', catLabel: 'Personas', title: 'Calle en Barcelona', caption: 'Bolsa de papel GENSEN en paseo urbano.', img: './images/campana/11-calle-barcelona.jpg' },
+      { id: 12, cat: 'personas', catLabel: 'Personas', title: 'Sobremesa con amigos', caption: 'Caja abierta de 6 mochis compartida en un piso de Barcelona.', img: './images/campana/12-sobremesa-amigos.jpg' },
+      { id: 13, cat: 'personas', catLabel: 'Personas', title: 'Frente al mar', caption: 'Pareja compartiendo mochi de matcha junto a la costa.', img: './images/campana/13-costa-pareja.jpg' },
+      { id: 14, cat: 'personas', catLabel: 'Personas', title: 'Cafetería y lectura', caption: 'Consumo individual de Triple Chocolate con espresso.', img: './images/campana/14-cafeteria-lectura.jpg' },
+      { id: 15, cat: 'personas', catLabel: 'Personas', title: 'Entrega de regalo', caption: 'Caja envuelta en papel washi al llegar a una cena.', img: './images/campana/15-regalo-puerta.jpg' },
+      { id: 16, cat: 'b2b', catLabel: 'Empresas', title: 'Estudio en Poblenou', caption: 'Pausa de tarde con caja de 6 piezas en oficina creativa.', img: './images/campana/16-estudio-poblenou.jpg' },
+      { id: 4, cat: 'b2b', catLabel: 'Hoteles', title: 'Amenity de hotel boutique', caption: 'Detalle de bienvenida en habitación de hotel en Barcelona.', img: './images/campana/04-hotel-boutique.jpg' },
+      { id: 5, cat: 'b2b', catLabel: 'Cafeterías', title: 'Mostrador de matcha bar', caption: 'Presentación en bandeja para cafeterías de especialidad.', img: './images/campana/05-cafeteria-especialidad.jpg' },
+      { id: 7, cat: 'b2b', catLabel: 'Corporativo', title: 'Pedidos de empresa', caption: 'Cajas apiladas envueltas en papel washi con bolsa a juego.', img: './images/campana/07-regalo-corporativo.jpg' },
+      { id: 6, cat: 'personas', catLabel: 'Unboxing', title: 'Apertura de caja', caption: 'Manos retirando el envoltorio de papel washi con sello.', img: './images/campana/06-unboxing-washi.jpg' },
+      { id: 2, cat: 'publicidad', catLabel: 'Uso en casa', title: 'Pausa de té matcha', caption: 'Mochi de matcha con cuenco chawan y palillo de madera.', img: './images/campana/02-te-matcha-casa.jpg' },
+      { id: 3, cat: 'publicidad', catLabel: 'Producto', title: 'Triple Chocolate y espresso', caption: 'Detalle de las tres capas de chocolate sobre papel washi.', img: './images/campana/03-chocolate-espresso.jpg' },
+      { id: 8, cat: 'publicidad', catLabel: 'Producto', title: 'Contraste Sakura y Anko', caption: 'Dos cortes enfrentados sobre bandeja de cerámica oscura.', img: './images/campana/08-sakura-anko.jpg' },
+      { id: 9, cat: 'publicidad', catLabel: 'Obrador', title: 'Proceso en obrador', caption: 'Banco de madera, tamiz de bambú y tres mochis de matcha.', img: './images/campana/09-obrador-artesanal.jpg' },
+      { id: 10, cat: 'publicidad', catLabel: 'Prensa', title: 'Página en revista', caption: 'Anuncio a página completa con mochi de yuzu.', img: './images/campana/10-prensa-revista.jpg', wide: true }
+    ];
+
+    let activeFilter = 'all';
+
+    function render() {
+      const list = activeFilter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === activeFilter);
+      document.getElementById('campaign-grid').innerHTML = list.map((item) => `
+        <article class="campaign-card ${item.wide ? 'is-wide' : ''}">
+          <button type="button" class="campaign-img-btn" onclick="openLb(${item.id})" aria-label="Ampliar ${item.title}">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+          </button>
+          <div class="campaign-meta">
+            <span class="campaign-title">${item.title}</span>
+            <span class="campaign-cat">${item.catLabel}</span>
+          </div>
+          <p class="campaign-caption">${item.caption}</p>
+        </article>
+      `).join('');
+    }
+
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      render();
+    }
+
+    function openLb(id) {
+      const item = ITEMS.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('lb-title').textContent = item.title;
+      document.getElementById('lb-cat').textContent = item.catLabel;
+      document.getElementById('lb-img').src = item.img;
+      document.getElementById('lb-img').alt = item.title;
+      document.getElementById('lb-caption').textContent = item.caption;
+      document.getElementById('lightbox').classList.remove('is-hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLb(e) {
+      if (e && e.target !== document.getElementById('lightbox')) return;
+      document.getElementById('lightbox').classList.add('is-hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLb();
+    });
+
+    render();
+  </script>
+</body>
+</html>
