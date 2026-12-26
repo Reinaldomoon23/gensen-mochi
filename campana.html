@@ -9,7 +9,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="GENSEN 厳選 — Campaña visual Barcelona" />
-  <meta property="og:description" content="20 imágenes de campaña: publicidad exterior, hoteles, cafeterías de especialidad, regalo corporativo y consumo real." />
+  <meta property="og:description" content="25 imágenes de campaña: escenas casuales reales, publicidad exterior, hoteles, cafeterías de especialidad y regalo corporativo." />
   <meta property="og:image" content="https://reinaldomoon23.github.io/gensen-mochi/images/campana/01-mupi-barcelona.jpg" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F8F7F4'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23A3392A' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='serif' font-size='22' fill='%23A3392A'%3E%E5%8E%B3%3C/text%3E%3C/svg%3E" />
@@ -44,7 +44,7 @@
     <section class="container">
       <div class="campaign-head">
         <div>
-          <div class="eyebrow">Archivo visual · 20 piezas</div>
+          <div class="eyebrow">Archivo visual · 25 piezas</div>
           <h1 style="margin-top: 6px;">Campaña y uso real</h1>
           <p class="campaign-sub">
             Publicidad exterior, prensa, canales B2B (hoteles, cafeterías de especialidad, regalo corporativo) y escenas de consumo en Barcelona. Pulsa cualquier imagen para verla ampliada.
@@ -52,7 +52,8 @@
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filtrar por categoría">
-          <button type="button" class="filter-tab is-active" onclick="setFilter('all', this)">Todas (20)</button>
+          <button type="button" class="filter-tab is-active" onclick="setFilter('all', this)">Todas (25)</button>
+          <button type="button" class="filter-tab" onclick="setFilter('casual', this)">Casual / Real (5)</button>
           <button type="button" class="filter-tab" onclick="setFilter('personas', this)">Personas (10)</button>
           <button type="button" class="filter-tab" onclick="setFilter('b2b', this)">Canales B2B (4)</button>
           <button type="button" class="filter-tab" onclick="setFilter('publicidad', this)">Publicidad y producto (6)</button>
@@ -91,6 +92,11 @@
 
   <script>
     const ITEMS = [
+      { id: 21, cat: 'casual', catLabel: 'Casual', title: 'Sofá por la noche', caption: 'Amigas en casa con caja empezada y mochi de matcha.', img: './images/campana/21-sofa-noche.jpg' },
+      { id: 22, cat: 'casual', catLabel: 'Casual', title: 'Parc de la Ciutadella', caption: 'Escaleras del parque con cafés para llevar y caja abierta.', img: './images/campana/22-parque-ciutadella.jpg' },
+      { id: 23, cat: 'casual', catLabel: 'Casual', title: 'Triple Chocolate en la calle', caption: 'Foto de móvil comiendo el mochi de tres capas caminando.', img: './images/campana/23-mordisco-calle.jpg' },
+      { id: 24, cat: 'casual', catLabel: 'Casual', title: 'Sobremesa real', caption: 'Mesa después de comer con la caja ya a medias.', img: './images/campana/24-sobremesa-real.jpg' },
+      { id: 25, cat: 'casual', catLabel: 'Casual', title: 'Semáforo en el Eixample', caption: 'Esquina cotidiana de Barcelona con bolsa de papel GENSEN.', img: './images/campana/25-semaforo-eixample.jpg' },
       { id: 1, cat: 'publicidad', catLabel: 'Exterior', title: 'Mupi en el Eixample', caption: 'Publicidad exterior en Barcelona con el mochi de matcha.', img: './images/campana/01-mupi-barcelona.jpg' },
       { id: 11, cat: 'personas', catLabel: 'Personas', title: 'Calle en Barcelona', caption: 'Bolsa de papel GENSEN en paseo urbano.', img: './images/campana/11-calle-barcelona.jpg' },
       { id: 12, cat: 'personas', catLabel: 'Personas', title: 'Sobremesa con amigos', caption: 'Caja abierta de 6 mochis compartida en un piso de Barcelona.', img: './images/campana/12-sobremesa-amigos.jpg' },
